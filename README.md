@@ -186,7 +186,11 @@ src/cli/      fanctl
 qml/          theme, cards, panels, the curve chart
 assets/       icon generator and the .icns shipped in the bundle
 packaging/    Info.plist and the LaunchDaemon plist shipped inside the bundle
+docs/         screenshots and QML development notes
 ```
+
+Notes on the QML side (frameless window, theming, i18n, menu bar, and the traps along the
+way) are in [docs/qml-notes.md](docs/qml-notes.md).
 
 ## License
 
@@ -352,7 +356,11 @@ src/cli/      fanctl
 qml/          主题、卡片、面板、曲线图
 assets/       图标生成脚本和打进 bundle 的 .icns
 packaging/    Info.plist 和随包分发的 LaunchDaemon 配置
+docs/         界面截图和 QML 开发笔记
 ```
+
+QML 这边（无边框窗口、主题、中英文、菜单栏，以及一路踩的坑）写在
+[docs/qml-notes.md](docs/qml-notes.md)。
 
 ### 许可
 
