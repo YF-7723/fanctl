@@ -113,8 +113,14 @@ int main(int argc, char **argv) {
         }
     });
 
-    QObject::connect(&app, &QCoreApplication::aboutToQuit, &controller,
-                     &FanController::quitCleanly);
+    // 自检模式（--screenshot）不还原风扇：否则每拍一张就把上一次的设置冲掉
+    bool screenshotMode = false;
+    for (int i = 1; i + 1 < argc; ++i)
+        if (std::string(argv[i]) == "--screenshot") screenshotMode = true;
+
+    if (!screenshotMode)
+        QObject::connect(&app, &QCoreApplication::aboutToQuit, &controller,
+                         &FanController::quitCleanly);
 
     // 自检用：--screenshot <path> 渲染一帧后退出
     for (int i = 1; i + 1 < argc; ++i) {
